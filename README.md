@@ -1,442 +1,63 @@
 # SAMS Nexus
 
-> A purpose-built Discord operations and personnel management system designed for SAMS.
+**A private Discord bot for Summit Roleplay's SAMS community.**
 
-SAMS Nexus is a custom Discord bot and internal management platform built to centralize day-to-day operational workflows for the San Andreas Medical Services roleplay environment.
+> **Availability:** SAMS Nexus is currently operational for [Summit Roleplay](https://summitrp.gg/), but it is **not available to the public at this time**. There is no public invite or self-service setup, and no public release date has been announced. The bot and its staff dashboard are for authorized community use only.
 
-The system handles personnel requests, field training workflows, promotions, leave management, events, analytics, administrative actions, and other internal processes through a single modular Discord application.
+SAMS Nexus brings field training, personnel administration, scheduling, and support into Discord. Members can use interactive panels and slash commands, while authorized staff can manage requests, review activity, and configure workflows. The dashboard gives authorized staff a browser-based view of operations and logs.
 
-This repository exists primarily as a **public showcase and technical reference for the project**.
+## Features
 
-## Project Status
+### Field Training Officer (FTO) requests
 
-**Active / Production**
+Trainees can request a Field Training Officer for training, evaluations, certifications, ride-alongs, or general field training questions. The bot sends a live-updating DM status card, alerts available FTOs, and creates a private coordination thread when a request is accepted. Trainees can cancel pending requests; staff can assign or reassign an FTO, return an accepted request to pending, or remove requests when needed. Analytics tracks requests, outcomes, and activity by FTO or trainee.
 
-SAMS Nexus is actively developed and used in a privately managed production environment.
+![Discord FTO request received card with accept and delete request buttons](assets/screenshots/fto-requests.png)
 
-The production bot, database, Discord configuration, credentials, infrastructure, and deployment environment are **privately hosted and are not publicly accessible**.
+### Events and RSVPs
 
-This repository should therefore be treated as a representation of the project and its architecture rather than a publicly hosted service.
+Authorized event managers can create, edit, or cancel events with a title, date, time, timezone, and location. The bot maintains an event calendar and posts RSVP cards. Eligible EMS members explicitly confirm attendance, can cancel their RSVP, and receive DM reminders before the event. Cancellations and schedule changes are reflected in event posts.
 
----
+![Discord event management panel with create, edit, and cancel event buttons](assets/screenshots/events-rsvps.png)
 
-## Overview
+### Appointments
 
-SAMS Nexus was built to replace a collection of manual Discord workflows with a centralized system capable of handling recurring administrative and personnel tasks.
+Authorized appointment takers can create, edit, view, or cancel one appointment per Discord channel. The bot posts an appointment card and sends a channel reminder 30 minutes beforehand, mentioning both the person who scheduled it and the patient. Appointment times use Eastern Time and account for daylight saving.
 
-Instead of relying on staff members to manually track requests, update messages, manage roles, maintain calendars, and coordinate internal processes, Nexus provides dedicated systems that automate much of that work.
+![Discord appointment scheduled card showing the patient, scheduler, and appointment time](assets/screenshots/appointments.png)
 
-The project is written primarily in **JavaScript / Node.js** and uses **discord.js** for Discord integration.
+### Leave of Absence (LOA) and ROA
 
-Persistent systems use a **MariaDB** backend.
+Members can submit absences for command review and receive an updating DM status card. They can cancel pending or upcoming requests, end an active absence early, or request an extension. Command staff can approve, deny, revoke, or modify requests; High Command approval is required for extensions. The system includes an absence calendar, timezone-aware dates and reminders, and optional Discord absence roles. Approved absence status can also be reflected in the connected roster.
 
----
+![Discord absence request center with submit LOA, submit ROA, and my requests buttons](assets/screenshots/loa-roa.png)
 
-# Core Systems
+### Promotions and personnel management
 
-## Field Training Requests
+Authorized staff can use a guided promotion workflow to select eligible EMS members, choose ranks, and enter new callsigns. The workflow opens a private thread, supports multiple promotions in one session, and posts an announcement when complete. Authorized staff can also hire applicants or fire employees, with role and nickname changes and an action log. The hiring workflow can add the member's name to the connected Google Sheets roster.
 
-The FTO request system manages training requests between personnel and available Field Training Officers.
+![Discord promotion panel with perform promotions and edit template buttons](assets/screenshots/promotions-personnel.png)
 
-It includes functionality for:
+### Certification and roster verification
 
-- Creating FTO requests
-- Accepting training requests
-- Tracking active training sessions
-- Request cancellation
-- Staff notifications
-- Direct-message notifications
-- Training threads
-- Automatic request expiration and cancellation
-- Request state tracking
+The bot can synchronize configured Discord certification roles with a Google Sheets roster, including Solo, Taser, Dog Handler, FTO, Angel 1, Moto, Scuba, and Search and Rescue certifications. Administrators can force a sync and privately verify a Discord member against the roster or check that the configured spreadsheet and worksheet are accessible. The bot can report skipped or mismatched roster entries for review.
 
-The goal is to provide a consistent workflow from the initial request through completion.
+### ### Support tickets
 
----
+The ticket system is in staged rollout. Enabled ticket types appear as buttons on a shared Discord panel, and each can have its own private channel, staff permissions, and transcript destination. Requesters and authorized staff can close tickets; authorized staff can add or remove members and rename ticket channels. Closing creates a private transcript link for the requester and the configured transcript channel. The dashboard lets administrators configure ticket types and permissions.
 
-## Personnel Promotions
+### Changelogs and announcements
 
-Nexus includes a dedicated promotion management system for processing personnel rank changes.
+Authorized changelog managers can draft and preview releases privately, then explicitly post them to the configured Discord channel. Drafts can be resumed or discarded and can include new features, improvements, fixes, pre-update notes, modified files, and an optional link to a full guide.
 
-The system handles:
+![Discord changelog update log showing new features and modified files](assets/screenshots/changelogs.png)
 
-- Promotion workflows
-- Discord role updates
-- Rank-role assignment
-- Command-role assignment
-- Promotion announcements
-- Configurable promotion templates
-- High Command and Low Command role mapping
+### Staff dashboard and administration
 
-Rank structures and command roles can be configured without rewriting the underlying promotion logic.
+The browser-based dashboard uses Discord sign-in and role-based access. Authorized users can browse logs and activity; administrators can manage bot settings, ticket types, time-tracking corrections, and dashboard preferences. It includes live operations for events, absences, appointments, and bot status, plus searchable categorized logs and optional Discord action/error logging. A Discord admin panel also provides tools for FTO requests, analytics, refreshing event and appointment posts, and health checks.
 
----
+## Access and privacy
 
-## LOA / ROA Management
+SAMS Nexus is private, not a public bot service. There is no public invite, and no public release is currently announced. Availability in the community does not mean every member has access to every feature: staff tools and dashboard access are restricted by Discord roles or administrator status. Features that need external services, such as Google Sheets or a database, depend on those services being configured and available.
 
-One of the larger components of Nexus is its persistent Leave of Absence and Reduced Operational Activity system.
-
-The system supports:
-
-- LOA requests
-- ROA requests
-- Staff review workflows
-- Approval and denial
-- Revocation
-- Extensions
-- Request modification
-- Status tracking
-- Automatic role management
-- Calendar synchronization
-- Discord DM status cards
-- Request history
-- Review logging
-- Timezone-aware dates
-- Daylight Saving Time handling
-- Request overlap validation
-- Configurable duration limits
-
-LOA and ROA information is persisted in MariaDB so requests survive application restarts.
-
-Personnel receive continuously updated status information through Discord rather than relying solely on static staff messages.
-
----
-
-## Event Management
-
-Nexus contains an internal event management system designed for scheduled department activities.
-
-Features include:
-
-- Event creation
-- Event storage
-- Event calendars
-- RSVP management
-- Event reminders
-- Scheduled cleanup
-- Database persistence
-
-This allows department events to be managed directly through Discord without maintaining a separate scheduling system.
-
----
-
-## Administrative Tools
-
-Nexus includes administrative interfaces and actions for authorized staff.
-
-Administrative functionality is separated from normal personnel workflows to keep privileged actions organized and easier to audit.
-
-Administrative actions can also be recorded through the project's logging infrastructure.
-
----
-
-## Analytics
-
-The analytics system provides operational counters and system statistics.
-
-It is responsible for functionality such as:
-
-- Activity counters
-- Nexus request statistics
-- Active session statistics
-- Analytics displays
-- Persistent analytics data
-- Bot presence information
-
-This gives staff a quick view of system activity directly from Discord.
-
----
-
-## Logging
-
-Nexus includes centralized logging utilities used throughout the project.
-
-The logging system records relevant administrative and system activity while also providing dedicated error-reporting functionality.
-
-This helps make production issues easier to diagnose without mixing application logic with logging code.
-
----
-
-# Architecture
-
-SAMS Nexus originally existed primarily as a larger monolithic Discord application.
-
-The project has since been refactored into a modular architecture where major systems are separated into their own components.
-
-```text
-SAMS-Nexus/
-│
-├── index.js
-├── config.js
-├── state.js
-│
-├── systems/
-│   ├── admin.js
-│   ├── analytics.js
-│   ├── events.js
-│   ├── ftoRequests.js
-│   ├── loa.js
-│   └── promotions.js
-│
-├── shared/
-│   ├── db.js
-│   ├── interaction.js
-│   ├── logger.js
-│   └── time.js
-│
-└── Bot/
-    └── legacy application files
-```
-
-### `index.js`
-
-Primary application entry point.
-
-Responsible for Discord client startup and routing incoming interactions to the appropriate Nexus system.
-
-### `systems/`
-
-Contains the major operational modules used by Nexus.
-
-Each system manages its own workflow while sharing common infrastructure.
-
-### `shared/`
-
-Contains utilities shared between multiple systems, including:
-
-- Database connectivity
-- Interaction utilities
-- Logging
-- Time and Discord timestamp helpers
-
-### `config.js`
-
-Centralizes runtime configuration and environment-variable mapping.
-
-### `state.js`
-
-Maintains shared runtime state used across application modules.
-
----
-
-# Technology
-
-SAMS Nexus currently uses:
-
-| Technology | Purpose |
-|---|---|
-| Node.js | Application runtime |
-| JavaScript | Primary development language |
-| discord.js 14 | Discord API integration |
-| MariaDB | Persistent application storage |
-| mysql2 | Node.js database connectivity |
-| Luxon | Date and timezone handling |
-| dotenv | Environment configuration |
-
----
-
-# Design Philosophy
-
-Nexus is designed around a few basic principles.
-
-### Discord First
-
-Personnel should be able to complete common department workflows without leaving Discord.
-
-### Automation Where Appropriate
-
-Repetitive administrative tasks such as role changes, request updates, reminders, and status tracking should be handled automatically whenever possible.
-
-### Persistent State
-
-Important personnel information should survive application restarts and deployments.
-
-### Modular Systems
-
-Large workflows are separated into independent modules rather than being maintained inside a single application file.
-
-### Auditability
-
-Administrative actions and workflow changes should be logged wherever practical.
-
-### Production Reliability
-
-The project is designed around its actual production environment rather than serving as a generic public Discord bot framework.
-
----
-
-# Hosting
-
-SAMS Nexus is **privately hosted**.
-
-The production infrastructure is not exposed through this repository.
-
-Private production components include:
-
-- Discord bot credentials
-- Database credentials
-- Production environment variables
-- Discord guild configuration
-- Internal role IDs
-- Internal channel IDs
-- Database contents
-- Server infrastructure
-- Operational logs
-- Deployment configuration
-- Internal administrative information
-
-The public repository does not provide access to the production Nexus instance.
-
----
-
-# Public Repository Purpose
-
-This repository is maintained publicly primarily for:
-
-- Project documentation
-- Portfolio/reference purposes
-- Architecture visibility
-- Development history
-- Code examples
-- Demonstrating the systems built for SAMS Nexus
-
-It is **not intended to function as a public SaaS product or publicly operated Discord bot**.
-
-There is no public Nexus instance that can be invited to external Discord servers.
-
----
-
-# Self-Hosting
-
-SAMS Nexus was built specifically around its production environment.
-
-Although portions of the code may be technically capable of running elsewhere, the project should not be considered a plug-and-play public Discord bot.
-
-A separate deployment would require configuration for items such as:
-
-- Discord application credentials
-- Guild-specific channels
-- Guild-specific roles
-- Rank structures
-- Command structures
-- MariaDB
-- Database initialization
-- Environment configuration
-- Discord permissions
-- Operational workflows
-
-The official SAMS Nexus environment remains privately hosted.
-
----
-
-# Security
-
-Sensitive production information is intentionally kept outside the repository.
-
-Secrets such as Discord bot tokens, database passwords, and production credentials are provided through environment configuration and are never intended to be committed to source control.
-
-Anyone referencing this code should follow the same practice.
-
-Credentials should **never** be hardcoded into the application or committed to Git.
-
----
-
-# Database
-
-Persistent Nexus systems use MariaDB.
-
-The database is used for workflows where information must survive bot restarts or application deployments, including systems such as:
-
-- Leave requests
-- Reduced activity requests
-- Events
-- Request lifecycle data
-- Persistent operational information
-
-Database access is provided through a shared connection pool so individual Nexus systems can use a common database layer.
-
----
-
-# Timezone Support
-
-Nexus contains timezone-aware scheduling functionality.
-
-This is particularly important for LOA, ROA, and scheduling systems where personnel may operate across different timezones.
-
-The system supports common United States timezone abbreviations as well as canonical timezone regions and uses timezone-aware calculations to properly account for Daylight Saving Time.
-
-Discord timestamps are also used where appropriate so dates and times render automatically in the viewer's local timezone.
-
----
-
-# Legacy Code
-
-The repository retains portions of the original Nexus implementation under the `Bot/` directory.
-
-These files represent the earlier monolithic architecture used before Nexus was divided into dedicated systems.
-
-The current application uses the modular root entry point and `systems/` architecture.
-
-The legacy files remain primarily for compatibility and historical reference.
-
----
-
-# Development
-
-SAMS Nexus continues to evolve alongside the workflows it supports.
-
-Development generally focuses on:
-
-- Reducing repetitive staff work
-- Improving existing workflows
-- Increasing reliability
-- Improving user interaction design
-- Expanding personnel-management features
-- Improving logging and auditability
-- Refactoring older systems
-- Improving persistence and recovery behavior
-
-Features are primarily developed based on actual operational needs rather than a public product roadmap.
-
----
-
-# Availability
-
-SAMS Nexus is not currently offered as a publicly hosted service.
-
-The production instance is reserved for its intended organization and Discord environment.
-
-This repository being publicly visible does **not** imply that the hosted Nexus service, database, bot account, or supporting infrastructure is publicly available.
-
----
-
-# Contributions
-
-Because Nexus is built around a specific private production environment, outside contributions are not currently the primary development model for the project.
-
-Issues, forks, and code references may still be useful depending on the purpose of this repository, but production development remains internally managed.
-
----
-
-# Disclaimer
-
-SAMS Nexus is an independently developed software project designed for use within its intended roleplay/community environment.
-
-Names, organizations, workflows, and systems represented within the project may be fictional or specific to that environment.
-
-This repository does not provide access to any private production system, Discord server, database, or infrastructure.
-
----
-
-# Author
-
-Developed and maintained by **dogedev21**.
-
-GitHub: [@dogedev21](https://github.com/dogedev21)
-
----
-
-<p align="center">
-  <strong>SAMS Nexus</strong><br>
-  Internal operations. One system.
-</p>
+If you are part of Summit Roleplay and need access or help, contact the appropriate community staff through the server's usual channels. Please do not post private ticket transcripts or sensitive member information in public screenshots.
